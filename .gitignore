@@ -1,0 +1,25 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local dependencies and environment files
+node_modules/
+.env
+.env.*
+!.env.example
+
+# PowerShell, Codex and DSH local artifacts
+*.tmp
+*.log
+*hook-state.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

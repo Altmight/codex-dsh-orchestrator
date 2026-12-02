@@ -1,0 +1,39 @@
+{
+  "name": "dsh-orchestrator",
+  "version": "1.0.0",
+  "description": "Smart task decomposition and delegation playbook enabling Codex to split multi-file or parallel engineering subtasks to DeepSeek Harness via dsh-baton while keeping architecture, small edits, and final verification in Codex.",
+  "author": {
+    "name": "Altmight"
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-baton",
+    "orchestrator",
+    "delegation"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "DSH Orchestrator",
+    "shortDescription": "Split & delegate subtasks to DeepSeek Harness",
+    "longDescription": "Guides Codex to automatically decompose multi-file, heavy, or parallelizable engineering tasks and delegate independent subtasks to local DeepSeek Harness via dsh-baton MCP, while keeping planning, small edits, integration, and final verification in Codex. Toggle this plugin off anytime to return Codex to standalone execution.",
+    "developerName": "Altmight",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Break this feature down into independent modules and delegate implementation to DeepSeek Harness",
+      "Use $dsh-orchestrator to split coding and unit test generation across parallel DeepSeek Harness sessions",
+      "Review the changes returned by DeepSeek Harness and run final verification"
+    ],
+    "brandColor": "#2563EB",
+    "composerIcon": "./assets/dsh-orchestrator.svg",
+    "logo": "./assets/dsh-orchestrator.svg",
+    "screenshots": []
+  }
+}
