@@ -1,20 +1,20 @@
 ---
 name: codex-handoff-reply
-description: Evidence-strict reply-back and boundary contract for DeepSeek Harness, explicitly invoked via /codex-handoff-reply on the first turn of a Codex-delegated session. Disabled for automatic model invocation so it adds zero context overhead and never interferes with ordinary DSH chats or Team mode.
+description: Evidence-strict reply-back and boundary contract for DeepSeek Harness, explicitly invoked via /codex-handoff-reply by Codex or directly by Antigravity. Disabled for automatic model invocation so it adds zero context overhead and never interferes with ordinary DSH chats or Team mode.
 disable-model-invocation: true
 user-invocable: true
 ---
 
 # codex-handoff-reply: 上游委派任务回传与证据规范
 
-当本会话是由 **Codex / Antigravity 通过 `dsh-baton` 委派**、或属于**多 Agent 拆分协同 / 返工续问**任务时，严格按本规范执行与回传，确保上游编排器可直接验收而无需翻查冗长过程。
+本技能用于上游通过 dsh-baton 派发的子任务。GPT 派单时仅向 GPT 回传，Antigravity 独立直派时仅向该派单者回传。若收到 `[任务 …]` 标记，将其视为派单者的续办依据，无需在交付中复述。承担模块级验证，报告实际结果。按当前授权完成子任务，不负责全局架构、最终验收或重新派单。遇到范围或决策问题先停下并报告，不自行追加返工轮次。
 
 ---
 
 ## 1. 禁止静默掩盖失败或越界改动
 
-- **测试或验证失败**：若命令报错、退出码非 0、环境/依赖缺失，**严禁**跳过失败项、放宽断言或伪造“已通过”；必须如实报告 `PARTIAL` / `BLOCKED` / `FAILED` 及原始报错摘要。
-- **文件所有权纪律**：严格遵守上游 Spec 中指定的**允许修改范围**与**禁止改动文件**。若修复确实必须修改授权范围之外的共享文件或接口签名，**停止直接越界修改**，在回传中标出阻塞状态并给出具体改动建议，交由上游 Codex 裁决。
+- **测试或验证失败**：若命令报错、退出码非 0、环境/依赖缺失，**严禁**跳过失败项、放宽断言或伪造“已通过”；必须如实报告 `PARTIAL` / `BLOCKED`，保留运行时 `FAILED` 状态 及原始报错摘要。
+- **文件所有权纪律**：严格遵守上游 Spec 中指定的**允许修改范围**与**禁止改动文件**。若修复确实必须修改授权范围之外的共享文件或接口签名，**停止直接越界修改**，在回传中标出阻塞状态并给出具体改动建议，交由当前派单者裁决。
 
 ---
 
@@ -30,7 +30,7 @@ user-invocable: true
    - 列出真实执行过的命令、**实际退出码**与关键输出摘要（通过用例数 / 失败用例及报错首行）。
    - 未运行的检查必须显式注明“未运行”及原因，不得留白或含糊带过。
 4. **阻塞与需上游裁决项**（若无则写 `无`）：
-   - 列出具体 `file:line`、阻塞原因及建议动作，交由 Codex 决定是否发起下一轮调整或亲自修改。
+   - 列出具体 `file:line`、阻塞原因及建议动作，交由当前派单者核对剩余预算并决定后续动作。
 
 ---
 

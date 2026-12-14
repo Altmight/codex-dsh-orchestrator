@@ -1,6 +1,6 @@
 {
   "name": "dsh-orchestrator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Smart task decomposition and delegation playbook enabling Codex to split multi-file or parallel engineering subtasks to DeepSeek Harness via dsh-baton while keeping architecture, small edits, and final verification in Codex.",
   "author": {
     "name": "Altmight"
@@ -15,6 +15,7 @@
     "delegation"
   ],
   "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "DSH Orchestrator",
     "shortDescription": "Split & delegate subtasks to DeepSeek Harness",
